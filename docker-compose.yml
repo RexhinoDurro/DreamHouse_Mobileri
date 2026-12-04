@@ -1,0 +1,13 @@
+# Self-hosting: `docker compose up -d --build`. Nginx on the host proxies the domain -> 127.0.0.1:<port>.
+# Dream House Mobileri: host port 3239, https://dreamhousemobileri.direktmarketing.dev (TODO(client): own domain).
+# Optional .env next to this file: LEAD_WEBHOOK_URL=... (where the quote form sends requests;
+# without it the form hands the request over to WhatsApp).
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: https://dreamhousemobileri.direktmarketing.dev
+    restart: unless-stopped
+    env_file: [{ path: .env, required: false }]
+    ports: ["127.0.0.1:3239:3000"]
